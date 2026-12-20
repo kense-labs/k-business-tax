@@ -13,5 +13,10 @@ fn main() {
     let miss = business_tax::map_rate(tbl, 1, 50);
     assert(!miss.ok && miss.rc == 2);
     assert(business_tax::tax_diagnostic(miss.rc) == "no_effective_tax_rate_version");
+
+    let b1 = business_tax::map_rate(tbl, 0, 100);
+    assert(!b1.ok && b1.rc == 1);
+    assert(business_tax::tax_diagnostic(0) == "ok");
+    assert(business_tax::tax_diagnostic(1) == "invalid_region_or_day");
     print("E2E OK");
 }
