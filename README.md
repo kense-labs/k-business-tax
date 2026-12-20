@@ -1,6 +1,6 @@
 # k-business-tax
 
-K1895 · 税率表版本映射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1895 · 税率表版本映射 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 多版本地区税率表生效日解析器，按地区与查询日期选择不超过查询日的最新生效税率版本，拒绝无生效版本或未知地区。
 
@@ -11,7 +11,7 @@ K1895 · 税率表版本映射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import business_tax;`：
 
 ```sh
-k add kense-labs/k-business-tax --version "^0.1.0"
+k add kense-labs/k-business-tax --version "^0.1.1"
 k lock
 k audit
 ```
