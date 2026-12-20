@@ -1,0 +1,8 @@
+{
+  "scope": "多版本地区税率表生效日解析器，按地区与查询日期选择不超过查询日的最新生效税率版本，拒绝无生效版本或未知地区。",
+  "domain": "不同地区码与多生效日跨越边界共 16 组税率版本映射验证。",
+  "mutant": [
+    "        if tbl.regions[i] == region && tbl.eff_days[i] <= day && tbl.eff_days[i] >= best_day {",
+    "        if tbl.regions[i] == region && tbl.eff_days[i] <= day && best_day < 0 {"
+  ]
+}
