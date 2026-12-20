@@ -1,4 +1,4 @@
-namespace core;
+namespace business_tax_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace business_tax;
 
 import std;
-import .internal.core;
+import .internal.business_tax_core;
 
 struct TaxTable {
     count:     i64     = 0,
@@ -24,7 +24,7 @@ fn tax_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn add_rate(tbl: TaxTable&, region: i64, eff_day: i64, rate_bps: i64) -> bool {
-    if region <= 0 || eff_day < 0 || !core::valid_bps(rate_bps) || tbl.count >= 16 { return false; }
+    if region <= 0 || eff_day < 0 || !business_tax_core::valid_bps(rate_bps) || tbl.count >= 16 { return false; }
     let i = tbl.count;
     tbl.regions[i] = region; tbl.eff_days[i] = eff_day; tbl.rates_bps[i] = rate_bps;
     tbl.count = i + 1;
