@@ -17,27 +17,29 @@ struct TaxRateMatch {
     effective_day: i64  = 0,
 }
 
-fn tax_diagnostic(rc: i64) -> const u8[:] {
+inline fn tax_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_region_or_day"; }
     return "no_effective_tax_rate_version";
 }
 
-fn add_rate(tbl: TaxTable&, region: i64, eff_day: i64, rate_bps: i64) -> bool {
+inline fn add_rate(tbl: TaxTable&, region: i64, eff_day: i64, rate_bps: i64) -> bool {
     if region <= 0 || eff_day < 0 || !business_tax_core::valid_bps(rate_bps) || tbl.count >= 16 { return false; }
     let i = tbl.count;
-    tbl.regions[i] = region; tbl.eff_days[i] = eff_day; tbl.rates_bps[i] = rate_bps;
+    let ii = i & 15;
+    tbl.regions[ii] = region; tbl.eff_days[ii] = eff_day; tbl.rates_bps[ii] = rate_bps;
     tbl.count = i + 1;
     return true;
 }
 
-fn map_rate(tbl: TaxTable&, region: i64, day: i64) -> TaxRateMatch {
+inline fn map_rate(tbl: TaxTable&, region: i64, day: i64) -> TaxRateMatch {
     if region <= 0 || day < 0 {
         return TaxRateMatch { ok: false, rc: 1, .. };
     }
     var best_day:  i64 = -1;
     var best_rate: i64 = 0;
-    for i in 0..tbl.count {
+    for i in 0..16 {
+        if i >= tbl.count { break; }
         if tbl.regions[i] == region && tbl.eff_days[i] <= day && tbl.eff_days[i] >= best_day {
             best_day = tbl.eff_days[i];
             best_rate = tbl.rates_bps[i];
